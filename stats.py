@@ -22,3 +22,4 @@ def sort_char_count(dictionary):
         if char.isalpha():
             sorted_dict.append({"char": char, "num": count})
     sorted_dict.sort(reverse=True, key=sort_on)
+    return sorted_dict

@@ -1,15 +1,15 @@
 from stats import get_num_words, get_char_count, sort_char_count
+import sys
 
 def get_book_text(path):
     with open(path) as f:
         file_contents = f.read()
     return file_contents
 
-def main():
+def main(path):
     print("============ BOOKBOT ============")
 
-    path_to_file = "books/frankenstein.txt"
-    contents = get_book_text(path_to_file)
+    contents = get_book_text(path)
     print ("Analyzing book found at books/frankenstein.txt...")
 
     print ("----------- Word Count ----------")
@@ -27,4 +27,10 @@ def main():
     print ("============= END ===============")
 
 ## Run the program
-main()
+
+if (len(sys.argv) == 2):
+    path = sys.argv[1]
+    main(path)
+else:
+    print("Usage: python3 main.py <path_to_book>")
+    sys.exit(1)
